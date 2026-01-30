@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-
+require('dotenv').config();
 export interface Artist {
   profile: {
     name: string;
@@ -87,7 +87,7 @@ export const fetchTrendingSongs = async (): Promise<Song[]> => {
       method: "GET",
       mode: "no-cors",
       headers: {
-        "x-rapidapi-key": "f9a8d92f2cmsh96167f8d96466f1p11e509jsn6f5a207a2090",
+        "x-rapidapi-key": process.env.RAPID_API_KEY || "f9a8d92f2cmsh96167f8d96466f1p11e509jsn6f5a207a2090", // hardcoding for testing purpose
         "Access-Control-Allow-Origin": "*",
         "x-rapidapi-host": "spotify81.p.rapidapi.com",
       },
